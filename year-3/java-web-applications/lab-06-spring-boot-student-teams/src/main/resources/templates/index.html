@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Impartire Studenti in Echipe</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #333; }
+        form { margin-bottom: 20px; }
+        input { margin: 10px 0; padding: 5px; width: 250px; }
+        label { display: inline-block; width: 250px; }
+        .error { color: red; font-size: 0.9em; margin-bottom: 10px; font-weight: bold; }
+        .result-box { background-color: #f4f4f4; padding: 15px; border-radius: 5px; width: fit-content; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Împărțire studenți în echipe</h1>
+    
+    <form action="/calculate-teams" method="post">
+        
+        <label for="totalStudents">Numărul total de studenți:</label>
+        <input type="text" id="totalStudents" name="totalStudents" th:value="${totalStudents}"><br>
+        
+        <label for="studentsPerTeam">Numărul de studenți per echipă:</label>
+        <input type="text" id="studentsPerTeam" name="studentsPerTeam" th:value="${studentsPerTeam}"><br>
+        
+        <div class="error" th:if="${numberError != null}" th:text="${numberError}"></div>
+        
+        <label for="email">Adresă de email (.ro):</label>
+        <input type="text" id="email" name="email" th:value="${email}"><br>
+        <div class="error" th:if="${emailError != null}" th:text="${emailError}"></div>
+        
+        <label for="password">Parolă de securitate:</label>
+        <input type="password" id="password" name="password"><br>
+        <div class="error" th:if="${passwordError != null}" th:text="${passwordError}"></div>
+        
+        <button type="submit" style="margin-top: 15px; padding: 8px 15px;">Calculează echipele</button>
+    </form>
+
+    <div class="result-box" th:if="${echipaIncompleta != null}">
+        <h3 style="color: #d9534f;" th:text="${echipaIncompleta}"></h3>
+    </div>
+
+    <div class="result-box" th:if="${numberOfTeams != null}">
+        <h2>Rezultate:</h2>
+        <p>Număr total de studenți: <strong th:text="${totalStudents}"></strong></p>
+        <p>Număr de studenți per echipă: <strong th:text="${studentsPerTeam}"></strong></p>
+        <p>Număr de echipe formate: <strong th:text="${numberOfTeams}"></strong></p>
+        <p>Număr de studenți rămași pe dinafară: <strong th:text="${studentsLeft}"></strong></p>
+    </div>
+</body>
+</html>

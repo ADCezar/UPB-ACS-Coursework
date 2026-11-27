@@ -1,0 +1,26 @@
+<!ELEMENT esports (joc+)>
+
+<!ELEMENT joc (turneu+)>
+<!ATTLIST joc nume CDATA #REQUIRED>
+<!ATTLIST joc gen CDATA #REQUIRED>
+
+<!ELEMENT turneu (echipa+, meci*)>
+<!ATTLIST turneu nume CDATA #REQUIRED>
+<!ATTLIST turneu editie CDATA #REQUIRED>
+<!ATTLIST turneu locatie CDATA #IMPLIED>
+
+<!ELEMENT echipa (jucator*)>
+<!ATTLIST echipa nume CDATA #REQUIRED>
+<!ATTLIST echipa regiune CDATA #IMPLIED>
+
+<!ELEMENT jucator EMPTY>
+<!ATTLIST jucator nickname CDATA #REQUIRED>
+<!ATTLIST jucator rol CDATA #REQUIRED>
+<!ATTLIST jucator tara CDATA #IMPLIED>
+
+<!ELEMENT meci (echipa1, echipa2)>
+<!ATTLIST meci runda CDATA #REQUIRED>
+<!ATTLIST meci scor CDATA #REQUIRED>
+
+<!ELEMENT echipa1 (#PCDATA)>
+<!ELEMENT echipa2 (#PCDATA)>

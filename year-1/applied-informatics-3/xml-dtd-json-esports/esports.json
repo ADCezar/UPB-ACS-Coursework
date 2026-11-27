@@ -1,0 +1,105 @@
+{
+    "esports": {
+      "joc": [
+        {
+          "nume": "League of Legends",
+          "gen": "MOBA",
+          "turneu": {
+            "nume": "LoL Worlds",
+            "editie": "2024",
+            "locatie": "Seoul",
+            "echipa": [
+              {
+                "nume": "T1",
+                "regiune": "KR",
+                "jucator": [
+                  {
+                    "nickname": "Faker",
+                    "rol": "mid",
+                    "tara": "Coreea de Sud"
+                  },
+                  {
+                    "nickname": "Oner",
+                    "rol": "jungle",
+                    "tara": "Coreea de Sud"
+                  }
+                ]
+              },
+              {
+                "nume": "G2 Esports",
+                "regiune": "EU",
+                "jucator": [
+                  {
+                    "nickname": "Caps",
+                    "rol": "mid",
+                    "tara": "Danemarca"
+                  },
+                  {
+                    "nickname": "Yike",
+                    "rol": "jungle",
+                    "tara": "Suedia"
+                  }
+                ]
+              }
+            ],
+            "meci": {
+              "runda": "Finala",
+              "scor": "3-1",
+              "echipa1": "T1",
+              "echipa2": "G2 Esports"
+            }
+          }
+        },
+        {
+          "nume": "CS:GO",
+          "gen": "FPS",
+          "turneu": {
+            "nume": "BLAST Paris Major",
+            "editie": "2023",
+            "locatie": "Paris",
+            "echipa": [
+              {
+                "nume": "Vitality",
+                "regiune": "EU",
+                "jucator": [
+                  {
+                    "nickname": "ZywOo",
+                    "rol": "AWPer",
+                    "tara": "Franta"
+                  },
+                  {
+                    "nickname": "apEX",
+                    "rol": "IGL",
+                    "tara": "Franta"
+                  }
+                ]
+              },
+              {
+                "nume": "GamerLegion",
+                "regiune": "EU",
+                "jucator": [
+                  {
+                    "nickname": "iM",
+                    "rol": "entry",
+                    "tara": "Romania"
+                  },
+                  {
+                    "nickname": "acoR",
+                    "rol": "AWPer",
+                    "tara": "Danemarca"
+                  }
+                ]
+              }
+            ],
+            "meci": {
+              "runda": "Finala",
+              "scor": "2-0",
+              "echipa1": "Vitality",
+              "echipa2": "GamerLegion"
+            }
+          }
+        }
+      ]
+    }
+  }
+  

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE esports SYSTEM "esports.dtd">
+
+<!-- elementul radacina, contine toate datele despre competitii esports -->
+<esports>
+
+    <!-- joc video, cu atribute pentru nume si gen -->
+    <joc nume="League of Legends" gen="MOBA">
+        
+        <!-- informatii despre un turneu -->
+        <turneu nume="LoL Worlds" editie="2024" locatie="Seoul">
+            
+            <!-- echipa participanta in turneu, cu nume si regiune -->
+            <echipa nume="T1" regiune="KR">
+                <!-- informatii despre un jucator din echipa -->
+                <jucator nickname="Faker" rol="mid" tara="Coreea de Sud"/>
+                <jucator nickname="Oner" rol="jungle" tara="Coreea de Sud"/>
+            </echipa>
+
+            <echipa nume="G2 Esports" regiune="EU">
+                <jucator nickname="Caps" rol="mid" tara="Danemarca"/>
+                <jucator nickname="Yike" rol="jungle" tara="Suedia"/>
+            </echipa>
+
+            <!-- informatii despre un meci -->
+            <meci runda="Finala" scor="3-1">
+                <!-- numele echipelor participante in finala -->
+                <echipa1>T1</echipa1>
+                <echipa2>G2 Esports</echipa2>
+            </meci>
+        </turneu>
+    </joc>
+
+    <joc nume="CS:GO" gen="FPS">
+        <turneu nume="BLAST Paris Major" editie="2023" locatie="Paris">
+            
+            <echipa nume="Vitality" regiune="EU">
+                <jucator nickname="ZywOo" rol="AWPer" tara="Franta"/>
+                <jucator nickname="apEX" rol="IGL" tara="Franta"/>
+            </echipa>
+
+            <echipa nume="GamerLegion" regiune="EU">
+                <jucator nickname="iM" rol="entry" tara="Romania"/>
+                <jucator nickname="acoR" rol="AWPer" tara="Danemarca"/>
+            </echipa>
+
+            <meci runda="Finala" scor="2-0">
+                <echipa1>Vitality</echipa1>
+                <echipa2>GamerLegion</echipa2>
+            </meci>
+        </turneu>
+    </joc>
+
+</esports>

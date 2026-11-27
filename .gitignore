@@ -1,0 +1,48 @@
+# C / C++ build artifacts
+*.o
+*.obj
+*.out
+*.exe
+*.app
+year-1/**/main
+tema1
+ferma
+arena
+year-2/oop-cpp/**/output.txt
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# MATLAB / Simulink cache & autosaves
+*.asv
+*.slxc
+*.autosave
+*.r2024b
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# IDEs & OS files
+.vscode/
+.idea/
+.vs/
+*.cbp
+*.depend
+*.layout
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

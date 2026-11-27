@@ -1,0 +1,140 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage[titles]{tocloft}
+
+\usepackage[a4paper, margin=1.5in]{geometry}
+\setlength{\headheight}{14.5pt}
+
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+\title{Criptomonede si blockchain}
+\date{15.03.2025}
+\author{Coman Cezar Adrian - 311AB}
+
+\renewcommand{\contentsname}{Cuprins}
+\renewcommand{\refname}{Bibliografie}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\cftsecdotsep}{\cftdotsep} 
+\renewcommand{\cftsubsecdotsep}{\cftdotsep}
+
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[R]{Coman Cezar Adrian}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introducere}
+Tehnologia blockchain reprezintă unul dintre cele mai populare subiecte din ultimele două decenii. Aceasta a apărut ca o soluție descentralizată și sigură pentru gestionarea datelor și tranzacțiilor. 
+\\Scopul acestui eseu este de a explora tehnologia blockchain, explicând principiile de funcționare de bază ale acesteia, aplicabilitatea sa în lumea reală și impactul asupra diferitelor industrii. Am ales acest subiect din dorința de a înțelege mai bine tehnologia din spatele acestei inovații.
+
+\section{Ce reprezintă mai exact blockchain-ul și criptomonedele?}
+Tehnologia blockchain este definită ca fiind un registru al datelor descentralizate, ce permite mai multor participanți să partajeze date în siguranță și cu ușurință prin servicii de cloud blockchain. Datele sunt împărțite în blocuri partajate, corelate, cu identificatori unici, sub formă de hash-uri criptate. Integritatea datelor este asigurată de tehnologia blockchain, utilizând o singură sursă de informații, ceea ce elimină dublarea datelor și oferă o securitate sporită. \cite{oracle} \\
+Criptomonedele sunt asset-uri digitale, o alternativă a banilor cash, ce folosesc criptografia pentru securitate și operează pe un blockchain. Prima monedă apărută vreodată este \textit{Bitcoin}, lansată în 2009 de un grup sau o entitate anonimă, cunoscută sub numele de \textit{"Satoshi Nakamoto"}. De atunci, au apărut mii de alternative, fiecare încercând să aducă noi soluții și plus valoare.
+
+\section{Cum funcționează?}
+Spre deosebire de bazele de date tradiționale, unde o entitate centrală are control total, blockchain-ul funcționează într-un sistem global distribuit, unde fiecare participant (numit "nod") are acces la întregul registru și contribuie la validarea tranzacțiilor. \cite{binance}
+
+
+\begin{enumerate} %lista numerotata
+    
+    \item \textbf{Înregistrarea tranzacțiilor} - Inițializarea unei tranzacții presupune difuzarea acesteia către o rețea de noduri cu rol de validare, urmând reguli predefinite.
+    
+    \item \textbf{Formarea blocurilor} - Tranzacțiile validate sunt grupate într-un bloc, fiecare continând informații despre tranzacție, un marcaj de timp, hash-ul criptografic dar și hash-ul blocului anterior. Astfel se formează o structură înlănțuită, iar un bloc nou va fi validat prin folosirea identificatorului de bloc anterior (vezi Figura \ref{fig:blockchain}).
+
+    \begin{figure}
+    \centering
+    % Note: blockchain.png (external figure from \cite{money}) is not bundled in the repo; blockchain_paper.pdf is precompiled.
+    \includegraphics[width=1\linewidth]{blockchain.png}
+    \caption{Funcționarea unui blockchain \cite{money}}
+    \label{fig:blockchain}
+    \end{figure}
+    
+    \item \textbf{Mecanismul de consens} - Pentru a putea adăuga cu succes un bloc în lanț, participanții rețelei trebuie să cadă de acord asupra validității acestuia. Aici intervin algoritmii de consens, precum \textit{Proof of Work (PoW)} și \textit{Proof of Stake (PoS)}.
+
+    \item \textbf{Transparența} - Este o caracteristică a blockchain-ului, toate datele tranzacțiilor și blocurilor fiind publice, inlcusiv adresa portofelului expeditorului și destinatarului, suma transferului și altele.
+
+\end{enumerate}
+
+
+\section{Criptografie}
+Criptografia este utilizată în blockchain pentru menținerea unei înregistrări sigure, transparente și rezistente la manipulare a tranzacțiilor. Hashing-ul este o metodă criptografică utilizată în blockchain-uri, care convertește o intrare de orice dimensiune într-un șir de caractere de dimensiune fixă. Funcția Hash utilizată în Bitcoin este \textit{SHA-256}. Conversia se realizează conform $H = \textit{SHA-256}_{(m)}$, unde m este mesajul de intrare, iar H este hash-ul rezultat. O caracteristică a acesteia este efectul de avalanșă, adică orice mică modificare a datelor de intrare produce un rezultat drastic diferit. Mai jos este ilustrat acest aspect:
+\vspace{0.5cm}
+\begin{center}
+    \begin{tabular}{|p{3.5cm}| p{8.5cm}|}
+        \hline
+         Date de intrare & Ieșire \textit{SHA-256} \\
+         \hline
+         Salut & \RaggedRight 75c4ec0328d2ec2e8cc1cfecda70808ab55a68645 a100cd7b88b18ed9d44fd5d \\
+         \hline
+         salut & \RaggedRight ec9c3a34e791bda21bbcb69ea0eb875857497e0d 48c75771b3d1adb5073ce791 \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \cite{CyberChef}
+
+\end{center}
+
+\section{Mecanisme de consens}
+Coordonarea utilizatorilor se realizează prin algoritmi de consens prin care se asigură faptul că toți agenții din sistem pot conveni asupra unei singure surse de adevăr.
+
+\subsection{Tipuri de mecanisme de consens}
+\begin{itemize} %lista nenumerotata
+    \item \textbf{Proof of Work (\textit{PoW})} - Sunt folosite computere puternice și cantități semnificative de resurse pentru a rezolva probleme complexe de matematică, prin care se adaugă următorul bloc la blockchain. O persoană care participă la această activitate este numită \textit{"miner"}. Primul \textit{"miner"} care rezolvă problema este recompensat cu criptomonede. Acesta este mecanismul de consens folosit de Bitcoin. Formule utile:
+
+    \begin{itemize}
+        \item Formula de ajustare a recompensei Bitcoin: 
+        \begin{equation}
+        R_n = R_0 \times \left(\frac{1}{2}\right)^\frac{n}{210000}
+        \end{equation}
+        unde $R_0$ este recompensa inițială (50 BTC), iar $n$ este numarul de blocuri minate.
+    
+        \item Formulă pentru determinarea dificultății de minare a unui bloc în rețeaua Bitcoin:
+        \begin{equation}
+        D = \frac{M_T}{M_{avg}}
+        \end{equation}
+        unde $D$ este dificultatea minării, $M_T$ este timpul țintă pentru un bloc, iar $M_avg$ este timpul mediu necesar pentru a mina un bloc.
+    \end{itemize}
+
+    De asemenea, pentru a determina timpul mediu dintre blocuri, se folosește ecuația $T_{block} = \frac{D \times H}{P}$, $T_{block}$ este timpul mediu, $D$ este dificultatea rețelei, $H$ este puterea totală de hashing a rețelei, iar $P$ este probabilitatea de a găsi soluția corectă pentru hash.
+    
+    \item \textbf{Proof Of Stake (\textit{PoS})} - A fost conceput pentru a aborda unele dezavantaje \textit{PoW}. Spre deosebire de principiul de funcționare al PoW, în \textit{PoS} validatorii sunt aleși aleatoriu în funcție de miza pe care o pun la dispoziție ca și garanție, într-un fond de lichiditate. Aceștia sunt recompensați cu taxele provenite din tranzacții. Probabilitatea de a valida un bloc este dată de formula: $$P = \frac{S_i}{S_T}$$ unde $S_i$ este miza utilizatorului, iar $S_T$ este suma totală a mizelor din rețea.
+\end{itemize}
+
+\section{Utilitatea blockchain-urilor}
+Tehnologia blockchain are utilizări multiple în diverse industrii. Cele mai comune aplicații includ:
+
+\begin{description}
+    \item[Criptomonede] - Blockchain-ul permite transferuri rapide, ieftine și transparente, pe distanțe lungi, prin intermediul criptomonedelor. Viteza tranzacțiilor este dată de formula $$V_{tx} = \frac{N}{T}$$ unde $V_{tx}$ este numărul mediu de tranzacții pe secundă, $N$ este numărul total de tranzacții, iar $T$ este timpul total al rețelei blockchain
+    \item[Contracte inteligente] -  Contracte cu autoexecuție, pot fi programate să se execute automat la îndeplinirea aumitor condiții. O utilizare este reprezentată de aplicațiile DeFi, ce oferă servicii financiare precum împrumutul și tranzacționarea fără instituții tradiționale.
+    \item[Tokenizare] - activele din lumea reală, precum arta digitală, pot fi convertite în token-uri digitale pe un blockchain, ceea ce extinde accesul la oportunitățile de investiții.
+    \item[Votarea] - prin furnizarea unui registru descentralizat, tehnologia blockchain poate fi utilizată pentru a crea un sistem de vot sigur și transparent care elimina frauda electorală.
+\end{description}
+
+\newpage
+\section{Concluzie}
+Tehnologia blockchain, cu multiplele sale aplicații, a devenit un element esențial în multe domenii, iar criptomonedele continuă să aducă schimbări semnificative în modul în care percepem și gestionăm tranzacțiile financiare. Aceste inovații nu au impact doar în sectorul financiar, ci se extind în domenii precum securitatea cibernetică sau gestionarea datelor. Pe măsură ce tehnologia continuă să evolueze, vor apărea noi aplicații și utilizări, ce vor schimba complet modul în care interacționăm cu informația și sistemele economice.
+
+\newpage
+\begin{thebibliography}{99}
+    \bibitem{oracle} \href{https://www.oracle.com/ro/blockchain/what-is-blockchain/}{Ce este Blockchain? (n.d.). Oracle România. Retrieved March 23, 2025}
+    \bibitem{binance} \href{https://academy.binance.com/en/articles/what-is-blockchain-and-how-does-it-work}{Academy, B. (2024, November 28). What is blockchain and how does it work? Binance Academy. Retrieved March 23, 2025}
+    \bibitem{money} \href{https://money.com/what-is-blockchain/}{Cruz, G. O. R. (2024, January 10). What is blockchain? Money. Retrieved March 23, 2025}
+    \bibitem{CyberChef} \href{https://gchq.github.io/CyberChef/#recipe=SHA2('256',64,160)&input=c2FsdXQ}{CyberChef. (n.d.). Crown Copyright 2016-2025. Retrieved March 23, 2025}
+    
+\end{thebibliography}
+
+
+\end{document}
